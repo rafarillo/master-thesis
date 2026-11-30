@@ -64,14 +64,30 @@ em comparação com os métodos tradicionais de reconstrução?
 Vale salientar que, embora o termo \textit{split} possa remeter ao sentido de que os nós da 
 \textit{max tree} irão ser dividido, isso não é verdade para alguns casos. Tome como
 exemplo a figura \ref{fig:exemplo1}. O que pode ser certamente dito, é que a ao realizar
-tal transformação na imagem, componentes que antes eram conexas para um limiar $\lambda_v$
-deixam de ser conexas para esse mesmo limiar.
+tal transformação na imagem, três coisas podem acontecer para um limiar $\lambda_v$:
+
+\begin{enumerate}
+    \item Componentes que antes se apresentavam em $\lambda_v$ deixam de existir;
+    \item Uma componente $X$ que possuí $n$ pixels, pode ter seu número de pixels reduzido, mas permanece conexa;
+    \item O conjunto conexo $C$ pode ligar duas regiões conexas $X$ e $Y$. E com a redução do nível de cinza
+de $C$ $X$ e $Y$ não se conectam mais.
+\end{enumerate}
 
 
 
 \begin{figure}[ht]
     \centering
     \includegraphics[width=0.95\textwidth]{MTAE1.png}
-    \caption{Exemplo onde não houve divisão de nó.}
+    \caption{Exemplo em que uma das componentes de $\Theta_5$ perdeu 1 pixel. Note que nesse caso não houve
+    nenhuma divisão de nós}
     \label{fig:exemplo1}
 \end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{MTAE2.png}
+  \caption{Exemplo em que uma das componentes de $\Theta_5$ desaparece completamente. Note que nesse mesmo exemplo
+  ocorreu também a fragmentação no conjunto $\Theta_2$}
+  \label{fig:exemplo2}
+\end{figure}
+
