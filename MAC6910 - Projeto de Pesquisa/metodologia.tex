@@ -1,9 +1,9 @@
 Como mencionado na seção anterior, não basta elaborar o algoritmo que responde
 à pergunta de pesquisa. É necessário garantir que o algoritmo proposto funcione
-em todas as instâncias do problema e apresente desempenho superior ao da
-reconstrução completa da árvore de componentes. Nesta seção propõem-se os
+em todas as instâncias do problema e apresente desempenho suficiente para ser
+utilizado em aplicações. Nesta seção propõem-se os
 passos necessários para assegurar que o algoritmo desenvolvido seja eficiente
-e correto em todas as instâncias do problema.
+e correto.
 
 Em primeiro lugar, será pesquisado e construído um arcabouço teórico. Esse
 arcabouço fornecerá o rigor matemático necessário para demonstrar a
@@ -13,11 +13,10 @@ arcabouço.
 
 Em segundo lugar, com o alicerce matemático estabelecido, será elaborada a
 versão algorítmica que realiza a fragmentação ("split") de nós em uma
-\textit{max tree}. Caso a construção de um algoritmo eficiente se prove
-impossível, o arcabouço permitirá justificar formalmente essa impossibilidade.
-Quando o algoritmo for proposto, pretende-se demonstrar sua corretude e
-analisar sua complexidade em termos de tempo e espaço. Nesta etapa será
-apresentado um pseudocódigo.
+\textit{max tree}. Na construção de tal algoritmo também será feita uma análise
+da complexidade computacional do algoritmo em que será destacado em quais
+instâncias vale a pena reconstruir a árvore e em quais instâncias vale a pena
+atualizar. Nesta etapa será apresentado um pseudocódigo.
 
 Em terceiro lugar, o algoritmo será implementado primeiramente em
 python para demonstrar a viabilidade prática da solução. Em seguida será realizado
