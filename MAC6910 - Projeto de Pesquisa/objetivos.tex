@@ -1,9 +1,10 @@
-Objetiva-se resolver o problema dual proposto na \textbf{Pergunta 1}, isto é,
-sejam $I^{-}: \mathbb{P} \rightarrow \mathbb{V}$ uma imagem antes de sofrer
+\subsection{Formulação do problema}
+Sejam $I^{-}: \mathbb{P} \rightarrow \mathbb{V}$ uma imagem antes de sofrer
 alguma transformação, $\mathscr{T}^{-}_{\text{max}}$ a \textit{max tree} associada a $I^{-}$,
 $C \subset \mathbb{P}$ um conjunto conexo, $a = \infimo{\le}I^{-}(C)$ e
 $b \in \mathbb{V}$ tal que $b < \infimo{\le}I^{-}(C)$.
 A imagem $I^{+}$ é definida como:
+
 
 $$\begin{array}{|llll}
    I^{+} : & \mathbb{P} & \rightarrow & \mathbb{V}  \\
@@ -11,57 +12,15 @@ $$\begin{array}{|llll}
            & x \in C & \rightarrow & b
 \end{array}$$
 
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-  \textbf{Pergunta de pesquisa:} Seja $\mathscr{T}_{\text{max}}^{+}$ a \textit{max tree} associada a $I^{+}$.
-  Sob essas condições, como deve ser modificada $\mathscr{T}_{\text{max}}^{-}$
-  para obter $\mathscr{T}_{\text{max}}^{+}$?
-\end{tcolorbox}
+Seja $\mathscr{T}_{\text{max}}^{+}$ a \textit{max tree} associada a $I^{+}$.
+Sob essas condições, como deve ser modificada $\mathscr{T}_{\text{max}}^{-}$
+para obter $\mathscr{T}_{\text{max}}^{+}$?
+
 
 Resolver esse problema dual implica a elaboração de um algoritmo eficiente 
 que atualiza a topologia da \textit{max tree} sob tal operador anti-extensivo.
 Segundo \cite{luz_alves_component_2026}, de maneira informal, tal problema é denominado
 \textit{split}, pois corresponde ao dual do \textit{merge}. 
-
-Além dessa pergunta principal, tornam-se necessárias
-questões auxiliares sobre modelagem teórica e topológica, complexidade
-algorítmica e estruturas de dados, manutenção dinâmica de atributos,
-generalização e validação.
-
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-\textbf{Pergunta sobre modelagem teórica:} Como definir formalmente a
-reestruturação das componentes conexas e a redistribuição de arestas quando a
-redução de níveis de cinza em um conjunto de pixels provoca a fragmentação de
-um nó da \textit{max tree} em múltiplos nós-filhos?
-\end{tcolorbox}
-
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-\textbf{Pergunta sobre complexidade algorítmica e estruturas de dados:}
-Quais estruturas de dados e rotinas de rastreamento local permitem limitar a
-complexidade da operação de \textit{split}, evitando que ela degrade para o
-custo de uma reconstrução quasi-linear?
-\end{tcolorbox}
-
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-\textbf{Pergunta sobre manutenção dinâmica de atributos:}
-De que maneira os atributos dos nós (como área, momentos e caixas
-delimitadoras) podem ser recalculados de forma local e incremental quando a
-massa de pixels de um nó é particionada entre novas ramificações da árvore?
-\end{tcolorbox}
-
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-\textbf{Pergunta sobre generalização:}
-Como combinar as operações de \textit{merge} (já estudadas) e de \textit{split}
-em um modelo unificado que suporte alterações arbitrárias e simultâneas de
-níveis de cinza em pontos isolados da imagem? Existem outros operadores
-necessários para essa generalização?
-\end{tcolorbox}
-
-\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
-\textbf{Pergunta sobre validação:}
-Qual é o ganho de desempenho computacional obtido com o operador de
-\textit{split} em filtros conectados complexos em imagens de grande escala,
-em comparação com os métodos tradicionais de reconstrução?
-\end{tcolorbox}
 
 Vale salientar que, embora o termo \textit{split} possa remeter ao sentido de que os nós da 
 \textit{max tree} irão ser dividido, isso não é verdade para alguns casos. Tome como
@@ -72,7 +31,7 @@ tal transformação na imagem, três coisas podem acontecer para um limiar $\lam
     \item Componentes que antes se apresentavam em $\lambda_v$ deixam de existir;
     \item Uma componente $X$ que possuí $n$ pixels, pode ter seu número de pixels reduzido, mas permanece conexa;
     \item O conjunto conexo $C$ pode ligar duas regiões conexas $X$ e $Y$. E com a redução do nível de cinza
-de $C$ $X$ e $Y$ não se conectam mais.
+de $C$, $X$ e $Y$ não se conectam mais.
 \end{enumerate}
 
 
@@ -93,4 +52,59 @@ de $C$ $X$ e $Y$ não se conectam mais.
   \label{fig:exemplo2}
 \end{figure}
 
+\subsection{Perguntas de pesquisa}
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta de pesquisa:} Como atualizar $\mathscr{T}_{\text{max}}^{-}$
+para obter $\mathscr{T}_{\text{max}}^{+}$?
+\end{tcolorbox}
+
+Além dessa pergunta principal, tornam-se necessárias
+questões auxiliares sobre modelagem teórica e topológica, complexidade
+algorítmica e estruturas de dados, manutenção dinâmica de atributos,
+generalização e validação.
+
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta sobre modelagem teórica:} Como definir formalmente a
+reestruturação das componentes conexas e a redistribuição de arestas diante
+de tal operador anti-extensivo?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta sobre complexidade algorítmica e estruturas de dados:}
+Quais estruturas de dados e rotinas de rastreamento local permitem limitar a
+complexidade da operação de \textit{split}, evitando que ela degrade para o
+custo de uma reconstrução quasi-linear?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta sobre manutenção dinâmica de atributos:}
+De que maneira os atributos dos nós (como área, momentos e caixas
+delimitadoras) podem ser recalculados de forma local e incremental?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta sobre generalização:}
+Como combinar as operações de \textit{merge} (já estudadas) e de \textit{split}
+em um modelo unificado que suporte alterações arbitrárias e simultâneas de
+níveis de cinza em pontos isolados da imagem?
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=gray!15, colframe=gray!50, arc=2mm]
+\textbf{Pergunta sobre validação:}
+Qual é o ganho de desempenho computacional obtido com o operador de
+\textit{split} em comparação com os métodos tradicionais de reconstrução?
+Em quais instâncias do problema vale a pena o método tradicional de reconstrução?
+\end{tcolorbox}
+
+\subsection{Objetivos da pesquisa}
+Posto isso, podemos concluir que os objetivos dessa pesquisa incluem:
+
+\begin{enumerate}
+  \item Definir formalmente a reestruturação da árvore após uma transformação anti-extensiva;
+  \item Elaborar um algoritmo que atualiza uma \textit{max tree} sob tal transformação anti-extensiva utilizando as definições propostas;
+  \item Estender o algoritmo proposto para além de atualizar a topologia da árvore, também atualizar os atributos;
+  \item Fazer uma análise da complexidade computacional do algoritmo proposto;
+  \item Unificar o \textit{merge} com o \textit{split};
+  \item Validar teoricamente e empiracamente o desempenho do algoritmo proposto.
+\end{enumerate}
 % TODO: Validar o que significa "Distinga também o caso em que a região alterada tem um único nível de cinza daquele em que contém vários níveis." 
