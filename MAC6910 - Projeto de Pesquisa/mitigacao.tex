@@ -19,7 +19,9 @@ etapas progressivas: primeiro, com transformações simples
 e casos particulares; em seguida, com generalização para 
 situações mais complexas. A construção de contraexemplos 
 e casos limite será usada para validar a consistência 
-do arcabouço teórico.
+do arcabouço teórico. Como já citado anteriormente,
+nessa etapa também serão criados exemplos mínimos
+para construir uma intuição das demonstrações.
 
 \subsection{Eficiência e corretude do algoritmo}
 
@@ -34,15 +36,15 @@ Como contingência, será adotada uma estratégia
 incremental de desenvolvimento, com análise de 
 complexidade em cada etapa, além de manutenção de 
 invariantes estruturais. A validação será feita tanto 
-por demonstrações formais quanto por comparação 
-experimental com a reconstrução completa.
+por demonstrações formais quanto por a utilização de um oráculo
+que compara a relação estrutural da árvore.
 
 \subsection{Atualização de atributos dos nós}
 
-A recalculação de atributos como área, momentos e 
+O recálculo de atributos como área, momentos e 
 caixas delimitadoras pode ser mais custosa do que o 
-esperado, sobretudo quando a fragmentação de um nó 
-gera múltiplas ramificações. Esse risco pode afetar a 
+esperado, sobretudo quando o \textit{split} afeta
+diversos outros nós. Esse risco pode afetar a 
 viabilidade prática do método.
 
 Como contingência, serão identificados atributos que 
@@ -51,7 +53,8 @@ incrementalmente, e serão propostas estruturas
 auxiliares para evitar revisões globais da 
 árvore. Caso seja necessário, a abordagem será 
 restrita a um conjunto de atributos e operações de 
-menor complexidade.
+menor complexidade. Propõem-se começar implementando
+atributos simples como área e momento geométrico.
 
 \subsection{Implementação e reprodutibilidade}
 

@@ -7,12 +7,14 @@ e correto.
 
 Em primeiro lugar, será pesquisado e construído um arcabouço teórico. Esse
 arcabouço fornecerá o rigor matemático necessário para demonstrar a
-correção e as propriedades de complexidade do algoritmo proposto. Além da
+corretude do algoritmo proposto, bem como ajudará a descobrir propriedades
+que possivelmente serão usadas no algoritmo. Além da
 construção teórica, inclui-se uma etapa dedicada a demonstrações formais do
-arcabouço.
+arcabouço. Nessa etapa, também serão gerados exemplos mínimos para ajudar na
+elaboração desse arcabouço.
 
 Em segundo lugar, com o alicerce matemático estabelecido, será elaborada a
-versão algorítmica que realiza a fragmentação ("split") de nós em uma
+versão algorítmica que realiza o \textit{split} de nós em uma
 \textit{max tree}. Na construção de tal algoritmo também será feita uma análise
 da complexidade computacional do algoritmo em que será destacado em quais
 instâncias vale a pena reconstruir a árvore e em quais instâncias vale a pena
@@ -23,25 +25,22 @@ python para demonstrar a viabilidade prática da solução. Em seguida será rea
 uma conversão de python para C++ para a etapa de testes, a qual sua importância será 
 explicada a seguir. Além das demonstrações conceituais, para assegurar que a implementação
 está correta irão ser implementados testes unitários automatizados para a operação de split.
-O óraculo para estes testes é simples, basta comparar os nós da árvore que sofreu
-o \textit{split} com a árvore que será reconstruída.
+O oráculo para estes testes compara os nós e as relações estruturais entre uma árvore 
+que passou pelo \textit{split} e uma árvore reconstruída.
 
-Em quarto lugar, utilizar-se-á a implementação em C++ para a coleta de dados pois
-o executável gerado por compiladores dessa linguagem costumam empiricamente 
+Em quarto lugar, utilizar-se-á a implementação em C++ para a coleta de dados no experimentos
+pois o executável gerado por compiladores dessa linguagem costumam empiricamente 
 possuir perfomance melhor se comparado a línguagens interpretadas como python.
 O dataset que será utilizado será o \textit{Occluded RoadText Challange} 
 para podermos fazer uma comparação direta com os resultados de \cite{luz_alves_component_2026}.
 Algumas métricas que serão coletadas são: número de subárvores geradas, número
 de nós gerados, tempo de execução etc. Os fatores experimentais que irão ser
 controlados para os testes nesse dataset são: resolução e escala da imagem,
-tamanho da região afetada pela transformação($C$), amplitude do intervalo de valores ($[a, b]$)
-% A implementação será utilizada em conjuntos de
-% dados para coletar métricas que permitam comparar o método proposto com a
-% reconstrução completa da \textit{max tree}. Antes da execução dos testes, serão
-% definidas explicitamente as métricas (por exemplo, tempo de execução, uso de
-% memória, e precisão das propriedades estruturais) e os conjuntos de dados a
-% serem utilizados.
+tamanho da região afetada pela transformação($C$), amplitude do intervalo de valores ($[a, b]$).
+Serão também utilizadas imagens sintéticas para esses experimentos, para facilitar
+a associção dos resultados teóricos com os resultados empíricos.  
 
-Por fim, relizar-se-á um estudo de caso para demonstrar, na prática, os
+
+Por fim, relizar-se-á um estudo de caso [a definir] para demonstrar, na prática, os
 contextos nos quais o operador de \textit{split} pode trazer benefício em
 relação às abordagens tradicionais.
