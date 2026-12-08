@@ -35,7 +35,7 @@ $$\begin{array}{|llll}
            & x \in C & \rightarrow & a
 \end{array}$$
 
-Ou similarmente: seja $\psi: 2^{\mathbb{P}} \to \mathbb{V}$ um operador tal que
+Ou similarmente: seja $\psi: 2^{\mathbb{P}} \to \mathbb{V}$ um operador anti-extensivo tal que
 
 $$
 I^{+} = \psi(I) = 
@@ -44,3 +44,24 @@ I^{+} = \psi(I) =
     a & \text{se } x \in C
 \end{cases}
 $$
+
+## Caracterização
+- $\bot$ - menor elemento de $\mathbb{V}$
+- $\top$ - maior elemento de $\mathbb{V}$
+
+Fazendo uma análise por limiar podemos conlcuir que:
+
+- $v \in \llbracket \bot, a\llbracket$. Nenhum nó nessa faixa sofre mudança
+- $v \in \llbracket a, b\rrbracket$. Alguns nós nessa faixa sofrem mudança
+- $v \in \rrbracket b, \top \rrbracket$. Nenhum nó nessa faixa sofre alteração
+
+
+Os nós que são afetados por essa transformação são portando:
+- Os nós no intervalo \llbracket a, b \rrbracket
+- Os nós que são adjacentes a região $C$
+
+- $\Gamma^{-}_{1} = \{ X \in \Theta^{-}_{\llbracket a, b \rrbracket} : X \cap C \ne \emptyset\}$
+- $\Gamma^{-}_{2} = \{X \in \Theta^{-}_{\llbracket a, b \rrbracket} : \mathscr{C}(X \cup C)\}$
+
+![](MTAE1.png)
+![](MTAE2.png)
