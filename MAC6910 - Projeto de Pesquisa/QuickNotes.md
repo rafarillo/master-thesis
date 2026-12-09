@@ -27,7 +27,8 @@ formalização do algoritmo que atualiza a árvore sob uma transformação anti-
 - $\Theta$ - conjunto de todas as componentes conexas
 - $\triangleleft$ é o diagrama de hasse sob o poset $\subseteq$
 - $\mathscr{C}(X)$ - predicado que indica que um conjunto $X$ é conexo
-- $\mathfrak{T}_{\max}^{-} = (\Theta^{-}, \triangleleft)$
+- $\mathbb{I}(X)$ - conjunto de valores de niveis de cinza do conjunto conexo X
+- $\mathfrak{T}_{\max}^{-} = (\Theta^{-}, \triangleleft)$ - max-tree de $I^-$
 - $C \subset \mathbb{P}$ conjunto conexo em $I^{-}$
 - $b = \supremo{\le}I^{-}(C)$ - maior nivel de cinza no conjunto conexo $C$
 - $a \in \mathbb{V}, \ a < \infimo{\le}I^{-}(C)$
@@ -50,7 +51,7 @@ I^{+} = \psi(I) =
 \end{cases}
 $$
 
-## Caracterização
+## Análises
 Fazendo uma análise por limiar podemos conlcuir que:
 
 - $v \in \llbracket \bot, a\llbracket$. Nenhum nó nessa faixa sofre mudança
@@ -63,6 +64,7 @@ Os conjuntos de pixels para cada limiar é afetado da seguinte forma
 - $\Lambda^{+}_{v} = \{x \in \mathbb{P} : I^{+}(x) \ge v\}$
 - $v \in \llbracket \bot, a\rrbracket$ -- $\Lambda_{v}^{+} = \Lambda_{v}^{-}$
 - $v \in \rrbracket a, b\rrbracket$ -- $\Lambda_{v}^{+} = \Lambda_{v}^{-}\setminus C$
+    - Nessa faixa componentes que antes eram conexas podem se desconectar. Dessa forma criando componentes
 - $v \in \rrbracket b, \top\rrbracket$ -- $\Lambda_{v}^{+} = \Lambda_{v}^{-}$
 
 
@@ -73,7 +75,20 @@ Os nós que são afetados por essa transformação são portanto:
 - Os nós que contém a região $C$
 
 - $\Gamma^{-} = \{X \in \Theta^{-}_{\llbracket a, b \rrbracket} : \mathscr{C}(X \cup C)\}$
+- $\Gamma^{-}_{v} = \Gamma^- \cap \Theta_v$
+---
 
+## Caracterização
+**Proposição 1**: Seja $X \in \Theta^{-}$ . Se $X \notin \Gamma^{´}$
+então $\Theta^{+}$ com $\rho^+(X) = \rho^-(X)$ e $\mathbb{I}^+(X) = \mathbb{I}^-(X)$ - (proposição 4 do artigo update)
+
+**Propriedade 1**: Seja $v \in \llbracket a, b \rrbracket$ (similar a propriedade 6)
+
+$$C_v^+ = [(\bigcup \Gamma_v^{-}) \setminus C] \in \Theta_v^{+}$$
+
+Definimos que 
+
+$$\Gamma^{+} = \left\{ C_v^{+}\right\}_{v\in \llbracket a, b\rrbracket}$$
 ![](MTAE1.png)
 ![](MTAE2.png)
 
