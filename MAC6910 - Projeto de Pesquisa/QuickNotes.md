@@ -41,7 +41,7 @@ $$\begin{array}{|llll}
            & x \in C & \rightarrow & a
 \end{array}$$
 
-Ou similarmente: seja $\psi: \mathbb{V}^{\mathbb{P}} \to \mathbb{V}$ um operador anti-extensivo tal que
+Ou similarmente: seja $\psi: \mathbb{V}^{\mathbb{P}} \to \mathbb{V}^{\mathbb{P}}$ um operador anti-extensivo tal que
 
 $$
 I^{+} = \psi(I) = 
@@ -84,11 +84,83 @@ então $\Theta^{+}$ com $\rho^+(X) = \rho^-(X)$ e $\mathbb{I}^+(X) = \mathbb{I}^
 
 **Propriedade 1**: Seja $v \in \llbracket a, b \rrbracket$ (similar a propriedade 6)
 
+(Talvez seja necessário refinar essa definição dos $C$ s)
+
 $$C_v^+ = [(\bigcup \Gamma_v^{-}) \setminus C] \in \Theta_v^{+}$$
 
 Definimos que 
 
 $$\Gamma^{+} = \left\{ C_v^{+}\right\}_{v\in \llbracket a, b\rrbracket}$$
+
+será o conjunto dos novos nós criados/modificados na  max-tree atualizada
+## Exemplos
+
+### Exemplo 1
 ![](MTAE1.png)
+$a = 4$
+
+$b = 5$
+
+$C = \{5\}$
+
+$\Theta_4^{-} = \left\{ \{ 1, 2, 3, 4, 5, 6 \}, \{8\} , \{10, 11, 12 \}, \{ 14\}\right\}$
+
+$\Theta_5^{-} = \left\{ \{1\}, \{3, 4, 5\},  \{8\} , \{10, 11, 12\}\right\}$
+
+
+$\Theta_{\llbracket 4, 5 \rrbracket}^{-} = \left\{ \{1\}, \{3, 4, 5\}, \{ 1, 2, 3, 4, 5, 6 \}, \{8\}, \{10, 11, 12\}, \{14\} \right\}$
+
+$\Gamma^{-} = \left\{ \{ 1, 2, 3, 4, 5, 6 \}, \{3, 4, 5\} \right\}$
+
+$\Gamma^{-}_4 = \left\{ \{ 1, 2, 3, 4, 5, 6 \} \right\}$
+
+$\Gamma^{-}_5 = \left\{ \{3, 4, 5 \} \right\}$
+
+
+$C_4^{+} = \left\{ 1, 2, 3, 4, 6\right\}$
+
+$C_5^{+} = \left\{ 3, 4\right\}$
+
+$\Gamma^{+} = \left\{ \{  1, 2, 3, 4, 6 \}, \{ 3, 4 \} \right\}$
+
+### Exemplo 2
 ![](MTAE2.png)
+
+$a = 1$
+
+$b = 5$
+
+$C = \left\{ 4, 5, 6, 7 \right\}$
+
+$\Theta^-_1 = \left\{ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\right\}$
+
+$\Theta^-_2 = \left\{ \{2, 3, 4, 5, 6, 7, 8, 9\}, \{11\} \right\}$
+
+$\Theta^-_3 = \left\{ \{3, 4, 5, 6, 7, 8\} \right\}$
+
+$\Theta^-_4 = \left\{ \{4, 5, 6, 7\} \right\}$
+
+$\Theta^-_5 = \left\{ \{4, 5, 6, 7\} \right\}$
+
+$\Gamma^- = \left\{ \{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\} , \{2, 3, 4, 5, 6, 7, 8, 9\}, \{3, 4, 5, 6, 7, 8\} , \{4, 5, 6, 7\} \right\}$
+
+$C_1^{+} = \left\{ 0, 1, 2, 3, 8, 9, 10, 11\right\}$
+
+$C_2^{+} = \left\{ 2, 3, 8, 9\right\}$
+
+$C_3^{+} = \left\{3, 8\right\}$
+
+$C_4^{+} = \emptyset$
+
+$C_5^{+} = \emptyset$
+
+
+
+
+
+
+### Exemplo 3
+![](MTAE3.png)
+
+
 
