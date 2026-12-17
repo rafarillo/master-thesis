@@ -84,7 +84,7 @@ então $\Theta^{+}$ com $\rho^+(X) = \rho^-(X)$ e $\mathbb{I}^+(X) = \mathbb{I}^
 
 **Propriedade 1**: Seja $v \in \llbracket a, b \rrbracket$ (similar a propriedade 6)
 
-(Talvez seja necessário refinar essa definição dos $C$ s)
+(TODO: Talvez seja necessário refinar essa definição dos $C$ s)
 
 $$C_v^+ = [(\bigcup \Gamma_v^{-}) \setminus C] \in \Theta_v^{+}$$
 
@@ -188,5 +188,12 @@ $\Gamma^{-} = \left\{ \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14\},  \{1, 2
 $C_1^{+} = \{1, 2, 3, 4, 10, 11, 12, 13, 14\}$
 
 $C_2^{+} = \{1, 2, 3, 4, 10, 11, 12\}$
+
+$C_3^{+} = \{\{1, 2, 3, 4\}, \{10, 11, 12\}\}$
+
+$C_4^{+} = \{\{1, 2, 3, 4\}, \{10, 11, 12\}\}$
+
+$C_5^{+} = \{\{3, 4\}, \{10, 11, 12\}\}$
+
 
 $\Gamma^{+} = $
