@@ -41,6 +41,18 @@ Serão também utilizadas imagens sintéticas para esses experimentos, para faci
 a associção dos resultados teóricos com os resultados empíricos.  
 
 
-Por fim, relizar-se-á um estudo de caso com segmentação de imagens interativa \cite{passat_interactive_2011} para demonstrar, na prática, os
-contextos nos quais o operador de \textit{split} pode trazer benefício em
-relação às abordagens tradicionais.
+Por fim, realizar-se-á um estudo de caso com a segmentação interativa baseada
+em \textit{component trees} \cite{passat_interactive_2011}, para demonstrar,
+na prática, os contextos nos quais o operador de \textit{split} pode trazer
+benefício em relação à reconstrução completa da árvore. Nesse método, o objeto
+segmentado é obtido pela união de nós da \textit{max tree}, de modo que o
+resultado depende diretamente das componentes conexas representadas na árvore.
+Quando dois objetos distintos estão ligados por uma região de pixels claros,
+eles pertencem às mesmas componentes e não podem ser separados pela seleção de
+nós. Uma forma natural de corrigir esse problema é permitir que o usuário
+diminua localmente as intensidades da região que os conecta, o que corresponde
+exatamente à transformação anti-extensiva formulada na Seção
+\ref{sec:objetivos}. Como essas correções são feitas de forma sucessiva e
+esperam uma resposta rápida, reconstruir a árvore a cada edição pode ser
+custoso, o que torna a segmentação interativa um cenário adequado para avaliar
+o ganho da atualização local por meio do \textit{split}.
