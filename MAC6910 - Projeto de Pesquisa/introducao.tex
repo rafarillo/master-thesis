@@ -62,15 +62,18 @@ Nesse contexto, uma dificuldade encontrada na utilização de
 \textit{component trees} é a atualização dessa estrutura quando a imagem sofre
 alguma alteração. Em outras palavras, quando a imagem é modificada, não existe
 um algoritmo genérico que atualize a \textit{component tree} de forma a representá-la
-corretamente após a transformação. Em \cite{luz_alves_component_2026} apenas
-um dos operadores para atualizar a \textit{component tree} é proposto. Diante disso, torna-se necessário
-reconstruir a árvore completa a cada mudança na imagem.
+corretamente após a transformação. Isso pode ser problemático em cenários
+onde ocorrem sucessivas transformações na imagem, pois para cada edição será
+necessário reconstruir a árvore e, depedendo da quantidade de pixels, isso
+pode ser computacionalmente caro.
 
 Em \cite{luz_alves_component_2026}, os autores propõem a operação de
 \textit{merge} (mescla) de nós para resolver parcialmente o problema de
 atualização. Como também observado em \cite{luz_alves_component_2026}, o
 problema dual, \textit{split}/divisão, também precisa ser resolvido para que
 seja possível atualizar completamente a árvore.
+
+
 
 Sob esse contexto, este projeto de pesquisa pretende contribuir para essa
 lacuna na literatura. Para simplificar, assim como em
@@ -92,3 +95,4 @@ o desenvolvimento adequado da pesquisa. Por fim, na Seção
 associados à pesquisa e propostas estratégias de mitigação e alternativas para
 os casos em que o planejamento originalmente estabelecido não produza os
 resultados esperados.
+
