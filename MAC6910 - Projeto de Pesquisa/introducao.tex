@@ -69,11 +69,22 @@ pode ser computacionalmente caro.
 
 Em \cite{luz_alves_component_2026}, os autores propõem a operação de
 \textit{merge} (mescla) de nós para resolver parcialmente o problema de
-atualização. Como também observado em \cite{luz_alves_component_2026}, o
+atualização. Como também observado pelos mesmos autores, o
 problema dual, \textit{split}/divisão, também precisa ser resolvido para que
 seja possível atualizar completamente a árvore.
 
-
+Um cenário em que essa limitação se manifesta de forma evidente é a
+segmentação interativa baseada em \textit{component trees}
+\cite{passat_interactive_2011}. Nesse tipo de aplicação, o usuário pode
+corrigir a segmentação editando localmente a imagem: aumentar as
+intensidades de uma região para recuperar conexões entre partes de um
+mesmo objeto, ou diminuí-las para separar objetos que foram
+indevidamente unidos. A primeira edição corresponde a uma transformação
+extensiva, tratada pelo \textit{merge}, enquanto a segunda corresponde a
+uma transformação anti-extensiva, que exige o \textit{split}. Como cada
+edição deve ser refletida rapidamente na árvore e na segmentação,
+reconstruir a \textit{max tree} a cada interação pode tornar-se
+proibitivo, o que motiva a atualização local da estrutura.
 
 Sob esse contexto, este projeto de pesquisa pretende contribuir para essa
 lacuna na literatura. Para simplificar, assim como em
